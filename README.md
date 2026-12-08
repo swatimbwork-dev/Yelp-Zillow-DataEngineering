@@ -154,13 +154,17 @@ The following is the recommended GitHub repository organization. Create the fold
 Yelp-Zillow-Data-Engineering/
 │
 ├── notebooks/
-│   ├── Yelp_Bronze_Notebook.ipynb
-│   ├── Yelp_Silver_Notebook.ipynb
-│   ├── Yelp_Gold_Notebook.ipynb
+|   ├── notebooks/bronze
+│       ├── Yelp_Bronze_Notebook.ipynb
+|   ├── notebooks/silver
+│       ├── Yelp_Silver_Notebook.ipynb
+│    ├── notebooks/gold
+|       ├── Yelp_Gold_Notebook.ipynb
+|       
 │   └── Yelp_Zillow_Integration_Notebook.ipynb
 │
 ├── sql/
-│   ├── yelp_zillow_sql_endpoint_queries.sql
+│   ├── Yelp_Zillow_Validation_Query.sql
 │   
 │
 ├── images/
@@ -169,6 +173,8 @@ Yelp-Zillow-Data-Engineering/
 │   │
 │   ├── pipelines/
 │   │   └── yelp_zillow_master_pipeline.png
+│   │   └── yelp_pipeline.png
+│   │   └── zillow_pipeline.png
 │   │
 │   └── dashboard/
 │       ├── business_metrics.png
