@@ -127,28 +127,18 @@ This provides a coordinated workflow for refreshing the individual datasets and 
 
 The Gold Delta tables are accessible through the Microsoft Fabric Lakehouse **SQL Analytics Endpoint**. This provides a SQL-based way to query the curated data without changing the underlying Lakehouse tables.
 
-The repository's `sql/` folder is intended to contain SQL queries used to inspect or analyze the Gold tables. For example, add queries for:
-- Previewing the integrated Yelp-Zillow dataset.
-- Summarizing records by match status.
-- Checking ZIP-code uniqueness.
-- Comparing Yelp business metrics with Zillow home values.
-
-**Important:** The SQL Analytics Endpoint itself is a Fabric workspace resource, not a text file that can be copied into GitHub. Save the SQL statements you used as `.sql` files, and optionally include screenshots of the endpoint and query results.
+The repository's `sql/` folder is intended to contain SQL queries used to inspect or analyze the Gold tables. 
 
 ## Power BI Dashboard
 
-The project includes a Power BI report built using the curated data. The report contains the following pages:
+The project includes a Power BI report built using the curated data saved as Yelp_Zillow_Integrated_Analytics_Dashboard. The report contains the following pages:
 
-- **Business Metrics** – business-level measures and comparisons.
-- **Check-in Metrics** – check-in activity analysis.
-- **Review Trends** – review activity over time.
-- **Combined** – integrated Yelp and Zillow analysis.
-
-Dashboard screenshots can be added to `images/dashboard/`. Use descriptive filenames so readers can identify each report page.
+- Yelp & Zillow Overview
+- Geographic & Market Analysis
+- Interactive Business Insights
+- Project Architecture
 
 ## Repository Structure
-
-The following is the recommended GitHub repository organization. Create the folders and add the corresponding files as you export or capture them from Microsoft Fabric and Power BI.
 
 ```text
 Yelp-Zillow-Data-Engineering/
@@ -189,38 +179,6 @@ Yelp-Zillow-Data-Engineering/
 ├── README.md
 └── .gitignore
 ```
-
-*The names above are suggested filenames. Change them to match the actual exported notebook and document names in your repository. Only include files that you have actually added.*
-
-### Suggested SQL files
-
-Use `sql/yelp_zillow_sql_endpoint_queries.sql` for the SQL statements you ran against the Lakehouse SQL Analytics Endpoint. You can organize the file with comments and headings, for example:
-
-```sql
--- 1. Preview integrated Gold data
-SELECT TOP 100 *
-FROM dbo.gold_yelp_zillow_combined;
-
--- 2. Count records by match status
-SELECT
-    match_status,
-    COUNT(*) AS record_count
-FROM dbo.gold_yelp_zillow_combined
-GROUP BY match_status
-ORDER BY record_count DESC;
-
--- 3. Check for duplicate state-ZIP combinations
-SELECT
-    state,
-    zip_code,
-    COUNT(*) AS record_count
-FROM dbo.gold_yelp_zillow_combined
-GROUP BY state, zip_code
-HAVING COUNT(*) > 1;
-```
-
-*Check the actual column names in your combined Gold table before using these example queries. If your table uses a different match-status or ZIP-code column name, update the SQL accordingly.*
-
 ## Data Quality and Validation
 
 Data-quality checks were performed throughout the transformation process.
