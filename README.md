@@ -146,10 +146,13 @@ Yelp-Zillow-Data-Engineering/
 ├── notebooks/
 |   ├── notebooks/bronze
 │       ├── Yelp_Bronze_Notebook.ipynb
+|       ├── Zillow_Bronze_Notebook.ipynb
 |   ├── notebooks/silver
 │       ├── Yelp_Silver_Notebook.ipynb
+|       ├── Zillow_Silver_Notebook.ipynb
 │    ├── notebooks/gold
 |       ├── Yelp_Gold_Notebook.ipynb
+|       ├── Zillow_Gold_Notebook.ipynb
 |       
 │   └── Yelp_Zillow_Integration_Notebook.ipynb
 │
@@ -162,19 +165,15 @@ Yelp-Zillow-Data-Engineering/
 │   │   └── medallion_architecture.png
 │   │
 │   ├── pipelines/
-│   │   └── yelp_zillow_master_pipeline.png
+│   │   └── Yelp and Zillow Data Pipeline.png
 │   │   └── yelp_pipeline.png
 │   │   └── zillow_pipeline.png
 │   │
 │   └── dashboard/
-│       ├── business_metrics.png
-│       ├── checkin_metrics.png
-│       ├── review_trends.png
-│       └── combined_dashboard.png
+│       ├── Yelp_Zillow_Integrated_Analytics_Dashboard.pdf
 │
 ├── documentation/
-│   ├── milestone_4_transformation.pdf
-│   └── project_blog_or_report.pdf
+│   ├── Project_Report.pdf
 │
 ├── README.md
 └── .gitignore
